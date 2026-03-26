@@ -1,0 +1,21 @@
+<div th:switch="${@auth.authenticated}" xmlns:th="http://www.w3.org/1999/xhtml">
+
+    <div th:case="true" class="alert alert-success shadow-sm rounded-3">
+        <h5 class="alert-heading fw-bold">Thông tin phiên làm việc hiện tại</h5>
+        <hr>
+        <p class="mb-1"><strong>Username / Email:</strong> <span class="text-primary fw-bold" th:text="${@auth.username}"></span></p>
+        <p class="mb-3"><strong>Quyền hạn (Roles):</strong> <span class="badge bg-danger fs-6" th:text="${@auth.roles}"></span></p>
+
+        <div class="d-flex gap-2 mt-3">
+            <a href="/logout" class="btn btn-sm btn-danger fw-bold shadow-sm">Đăng Xuất</a>
+        </div>
+    </div>
+
+    <div th:case="false" class="alert alert-secondary text-center shadow-sm rounded-3">
+        <span class="fs-5 text-muted fw-semibold">Bạn hiện đang truy cập ẩn danh.</span>
+        <br>
+        <p class="mt-2 text-danger small">Lưu ý: Bạn sẽ bị báo lỗi 403 nếu truy cập URL1, 2, 3, 4.</p>
+        <a href="/login/form" class="btn btn-success mt-2 fw-bold px-4 shadow-sm">Đăng nhập ngay</a>
+    </div>
+
+</div>
